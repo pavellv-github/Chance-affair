@@ -103,10 +103,11 @@
 Нужны Flutter (stable), JDK 17 и Android SDK; для iOS — Xcode.
 
 ```bash
-flutter pub get
+flutter pub get --enforce-lockfile
+dart format --output=none --set-exit-if-changed lib test
 flutter analyze               # статический анализ
-flutter test                  # 75 тестов: модели, Groq, каталог, календарь, ключи, контроллеры, экраны
-flutter test --coverage       # покрытие ≈ 90%
+flutter test                  # модели, Groq, каталог, календарь, ключи, контроллеры, экраны
+flutter test --coverage       # отчёт в coverage/lcov.info
 flutter build apk --release --dart-define-from-file=secrets.json   # Android
 flutter build ios --release --dart-define-from-file=secrets.json   # iOS
 ```
@@ -157,9 +158,22 @@ tool/        генератор иконки
   подменяются фейками.
 - **Данные:** `shared_preferences`, только на устройстве.
 - **Платформа:** `device_calendar`, `flutter_local_notifications`, `http`.
-- **CI:** `.github/workflows/ci.yml` проверяет форматирование, запускает анализатор
-  и тесты, собирает APK и прикладывает его к сборке. Ключ для сборки берётся из
-  секрета репозитория `GROQ_API_KEY`.
+- **Инструменты:** Flutter 3.47.7 / Dart 3.13.5, JDK 17 для Android. Обновляйте
+  закреплённые версии SDK и `pubspec.lock` вместе.
+- **Токены интерфейса:** `lib/ui/theme.dart` хранит палитру, радиусы,
+  стандартные отступы и высоту кнопок. Dart, Flutter Analyzer и Dart Formatter
+  заменяют TypeScript, ESLint и Stylelint: приложение не использует CSS.
+- **CI:** `.github/workflows/ci.yml` проверяет lockfile, форматирование,
+  статический анализ и тесты до сборки APK. APK из Actions не содержит общего
+  ключа Groq: офлайн-каталог работает сразу, персональный ключ добавляется
+  в «Настройки → ИИ Groq». Это артефакт проверки с отладочной подписью, а не публикация в магазине.
+  Не встраивайте общий ключ в распространяемые APK: его можно извлечь.
+
+### Коммиты
+
+Используйте Conventional Commits: `feat(home): ...`, `fix(calendar): ...`,
+`test(settings): ...`, `docs: ...`. При squash-merge заголовок PR становится
+заголовком коммита, поэтому CI проверяет формат заголовка PR.
 
 ### Иконка
 

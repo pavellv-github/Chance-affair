@@ -41,7 +41,7 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: 14),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               child: Panel(
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
@@ -55,7 +55,12 @@ class HomeScreen extends ConsumerWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              14,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
             child: _Actions(state: state, controller: controller),
           ),
         ],
@@ -134,7 +139,7 @@ class _Placeholder extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           icon,
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           Text(
             text,
             textAlign: TextAlign.center,
@@ -157,7 +162,7 @@ class _Notice extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
         color: AppColors.sageLight,
         borderRadius: BorderRadius.circular(14),
@@ -244,7 +249,12 @@ class ActivityCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+                    padding: const EdgeInsets.fromLTRB(
+                      14,
+                      14,
+                      14,
+                      AppSpacing.sm,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -269,7 +279,7 @@ class ActivityCard extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 12, top: 10),
+                  padding: const EdgeInsets.only(right: AppSpacing.sm, top: 10),
                   child: Text(
                     activity.emoji,
                     style: const TextStyle(fontSize: 34),
@@ -279,7 +289,12 @@ class ActivityCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.md,
+              AppSpacing.md,
+              8,
+            ),
             child: Text(
               activity.description,
               style: theme.textTheme.bodyLarge?.copyWith(
@@ -289,7 +304,12 @@ class ActivityCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              4,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
             child: Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -393,7 +413,7 @@ class _Actions extends StatelessWidget {
                 child: const Text('Другое'),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSpacing.sm),
             Expanded(
               flex: 2,
               child: FilledButton.icon(

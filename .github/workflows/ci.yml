@@ -4,27 +4,53 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chance-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a Conventional Commits title for squash merges
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([[:alnum:]_./-]+\))?(!)?: [^[:space:]].*$'
+          [[ "$PR_TITLE" =~ $pattern ]] || {
+            echo 'Use a title such as fix(calendar): handle denied access'
+            exit 1
+          }
+
   test-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.7'
           channel: stable
           cache: true
-      - run: flutter pub get
+      - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter test --coverage
-      # Ключ Groq берётся из секрета репозитория (Settings → Secrets → GROQ_API_KEY).
-      - run: flutter build apk --release --dart-define=GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}
+      - name: Build an APK without embedding a shared Groq key
+        run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: chance-affair-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
