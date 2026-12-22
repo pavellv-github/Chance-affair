@@ -106,7 +106,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: const EdgeInsets.only(bottom: AppSpacing.xl),
         children: [
           const ScreenHeader(
             title: 'Настройки',
@@ -167,7 +167,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.sm),
                 FilledButton(
                   onPressed: _updateKey,
                   child: const Text('Обновить ключ'),
@@ -201,7 +201,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const Padding(
-            padding: EdgeInsets.fromLTRB(24, 24, 24, 0),
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              AppSpacing.xl,
+              AppSpacing.xl,
+              0,
+            ),
             child: Text(
               'Все данные хранятся только на этом устройстве.',
               textAlign: TextAlign.center,
@@ -236,7 +241,12 @@ class _SettingRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(24, 16, 16, 16),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md,
+        ),
         decoration: const BoxDecoration(
           border: Border(
             bottom: BorderSide(color: AppColors.inkRaised, width: 1),
@@ -266,7 +276,7 @@ class _SettingRow extends StatelessWidget {
               ],
             ),
             if (below != null) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.sm),
               Padding(padding: const EdgeInsets.only(right: 8), child: below),
             ],
           ],

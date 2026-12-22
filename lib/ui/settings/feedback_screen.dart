@@ -79,7 +79,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
         child: Form(
           key: _formKey,
           child: ListView(
-            padding: const EdgeInsets.only(bottom: 24),
+            padding: const EdgeInsets.only(bottom: AppSpacing.xl),
             children: [
               const ScreenHeader(
                 title: 'Обратная связь',
@@ -88,7 +88,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                     'или чего не хватает.',
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: Column(
                   children: [
                     TextFormField(
@@ -99,7 +99,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                         labelText: 'Имя (необязательно)',
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.sm),
                     TextFormField(
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,
@@ -110,7 +110,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                         labelText: 'Почта для ответа (необязательно)',
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.sm),
                     TextFormField(
                       controller: _message,
                       minLines: 5,
@@ -125,7 +125,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                         alignLabelWithHint: true,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.sm),
                     FilledButton(
                       onPressed: _sending ? null : _send,
                       child: _sending

@@ -56,12 +56,17 @@ class ScreenHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.xl,
+        AppSpacing.sm,
+        AppSpacing.xl,
+        AppSpacing.md,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [const SparkLogo(), const Spacer(), ?trailing]),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
           Text(title, style: theme.textTheme.displaySmall),
           if (subtitle != null) ...[
             const SizedBox(height: 6),
@@ -110,7 +115,7 @@ class PillSelector<T> extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
+                  horizontal: AppSpacing.md,
                   vertical: 9,
                 ),
                 decoration: BoxDecoration(
@@ -158,7 +163,7 @@ class Panel extends StatelessWidget {
     super.key,
     required this.child,
     this.color = AppColors.sage,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(AppSpacing.md),
   });
 
   final Widget child;

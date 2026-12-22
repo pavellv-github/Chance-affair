@@ -18,7 +18,19 @@ abstract final class AppColors {
 abstract final class AppRadii {
   static const card = 22.0;
   static const panel = 28.0;
+  static const control = 16.0;
   static const pill = 100.0;
+}
+
+abstract final class AppSpacing {
+  static const sm = 12.0;
+  static const md = 16.0;
+  static const lg = 20.0;
+  static const xl = 24.0;
+}
+
+abstract final class AppControlSize {
+  static const buttonHeight = 56.0;
 }
 
 ThemeData buildTheme() {
@@ -69,9 +81,9 @@ ThemeData buildTheme() {
         backgroundColor: AppColors.orange,
         foregroundColor: Colors.white,
         disabledBackgroundColor: AppColors.orange.withValues(alpha: 0.4),
-        minimumSize: const Size.fromHeight(56),
+        minimumSize: const Size.fromHeight(AppControlSize.buttonHeight),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.card - 6),
+          borderRadius: BorderRadius.circular(AppRadii.control),
         ),
         textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
@@ -79,10 +91,10 @@ ThemeData buildTheme() {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.onInk,
-        minimumSize: const Size.fromHeight(56),
+        minimumSize: const Size.fromHeight(AppControlSize.buttonHeight),
         side: const BorderSide(color: AppColors.onInkMuted),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.card - 6),
+          borderRadius: BorderRadius.circular(AppRadii.control),
         ),
         textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
@@ -93,11 +105,11 @@ ThemeData buildTheme() {
       labelStyle: const TextStyle(color: AppColors.onInkMuted),
       hintStyle: const TextStyle(color: AppColors.onInkMuted),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.control),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.control),
         borderSide: const BorderSide(color: AppColors.orange, width: 1.5),
       ),
     ),
